@@ -114,7 +114,6 @@
                             <li>📍 Zonasi</li>
                             <li>🏅 Prestasi Akademik/Non-Akademik</li>
                             <li>🤝 Afirmasi (KIP/PKH)</li>
-                            <li>🚚 Perpindahan Orang Tua</li>
                         </ul>
                     </div>
                 </div>

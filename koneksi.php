@@ -1,6 +1,12 @@
 <?php
-$koneksi = new mysqli("localhost", "root", "", "ppdb_intan");
-if ($koneksi->connect_error) {
-  die("Koneksi gagal: " . $koneksi->connect_error);
+$host = "localhost";
+$user = "root";
+$pass = "";
+$db   = "ppdb_intan";
+
+$conn = new mysqli($host, $user, $pass, $db);
+
+if ($conn->connect_error) {
+    die("Koneksi gagal: " . $conn->connect_error);
 }
 ?>
