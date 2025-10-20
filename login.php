@@ -53,9 +53,12 @@
             </div>
             <div class="g-recaptcha mb-4" data-sitekey="6LeVh2orAAAAAKSYbs3xuG0-n3m7t3xppxzJbiMp"></div>
             <button type="submit" class="btn btn-brand w-100">Login</button>
-            
+
             <div class="mt-3">
-                <small class="text-muted">Belum punya akun? Hubungi admin sekolah.</small>
+                <p class="mt-4 text-center text-sm text-gray-700">
+                    Belum punya akun?
+                    <a href="daftar.php" class="text-[rgb(150,24,45)] font-semibold hover:underline">Daftar</a>
+                </p>
             </div>
         </form>
     </div>

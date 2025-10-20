@@ -12,6 +12,10 @@
 
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
         .hero {
             background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.6)), url('assets/img/school.jpg') center/cover no-repeat;
             color: white;
@@ -82,67 +86,98 @@
     <section class="py-5" style="background-color: rgb(150, 24, 45); color: white;">
         <div class="container">
             <h2 class="text-center mb-5">Informasi Pendaftaran</h2>
-            <div class="row g-4">
+
+            <!-- Tambahkan justify-content-center di sini -->
+            <div class="row g-4 justify-content-center">
 
                 <div class="col-md-6 col-lg-4">
                     <div class="p-4 h-100 rounded shadow-sm fade-in" style="
-          background-image: url('https://cdn-icons-png.flaticon.com/512/942/942748.png');
-          background-repeat: no-repeat;
-          background-size: 60px;
-          background-position: top right;
-          background-color: rgba(255, 255, 255, 0.1);">
+                    background-image: url('https://cdn-icons-png.flaticon.com/512/942/942748.png');
+                    background-repeat: no-repeat;
+                    background-size: 60px;
+                    background-position: top right;
+                    background-color: rgba(255, 255, 255, 0.1);">
+
                         <h5 class="mb-3">📌 Persyaratan Umum</h5>
                         <ul class="list-unstyled">
-                            <li>✔️ Fotokopi Ijazah</li>
+                            <li>✔️ Fotokopi Ijazah SMP/sederajat</li>
                             <li>✔️ Kartu Keluarga (KK)</li>
                             <li>✔️ Akta Kelahiran</li>
-                            <li>✔️ Pas Foto 3x4 (3 lembar)</li>
-                            <li>✔️ Surat Keterangan Lulus</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4 fade-in">
-                    <div class="p-4 h-100 rounded shadow-sm fade-in" style="
-          background-image: url('https://cdn-icons-png.flaticon.com/512/6333/6333874.png');
-          background-repeat: no-repeat;
-          background-size: 60px;
-          background-position: top right;
-          background-color: rgba(255, 255, 255, 0.1);">
-                        <h5 class="mb-3">📂 Jalur Pendaftaran</h5>
-                        <ul class="list-unstyled">
-                            <li>📍 Zonasi</li>
-                            <li>🏅 Prestasi Akademik/Non-Akademik</li>
-                            <li>🤝 Afirmasi (KIP/PKH)</li>
+                            <li>✔️ Pas Foto 3x4 (3 lembar, latar merah/biru)</li>
+                            <li>✔️ Surat Keterangan Lulus (SKL)</li>
+                            <li>✔️ Nilai Rapor kelas 7–9 (semester 1–5)</li>
+                            <li>✔️ Berusia maksimal 21 tahun pada tanggal 1 Juli <?= date("Y") ?></li>
+                            <li>✔️ Mengisi formulir pendaftaran secara lengkap</li>
+                            <li>✔️ Dokumen tambahan sesuai jalur (Zonasi/Prestasi/Afirmasi)</li>
                         </ul>
                     </div>
                 </div>
 
                 <div class="col-md-6 col-lg-4 fade-in">
                     <div class="p-4 h-100 rounded shadow-sm" style="
-          background-image: url('https://cdn-icons-png.flaticon.com/512/3209/3209265.png');
-          background-repeat: no-repeat;
-          background-size: 60px;
-          background-position: top right;
-          background-color: rgba(255, 255, 255, 0.1);">
+                    background-image: url('https://cdn-icons-png.flaticon.com/512/3209/3209265.png');
+                    background-repeat: no-repeat;
+                    background-size: 60px;
+                    background-position: top right;
+                    background-color: rgba(255, 255, 255, 0.1);">
+
                         <h5 class="mb-3">📅 Jadwal & Batas</h5>
                         <ul class="list-unstyled">
-                            <li>🗓️ Pendaftaran: s/d <strong>10 Juli <?= date("Y") ?></strong></li>
-                            <li>📢 Pengumuman: 15 Juli <?= date("Y") ?></li>
-                            <li>📥 Daftar Ulang: 16–18 Juli <?= date("Y") ?></li>
+                            <?php
+                            include 'koneksi.php';
+                            $tahun = date('Y');
+                            $query = $conn->query("SELECT * FROM agenda ORDER BY gelombang ASC");
+
+                            while ($row = $query->fetch_assoc()):
+                                ?>
+                                <li class="mt-2">📋 <strong><?= htmlspecialchars($row['gelombang']) ?></strong></li>
+                                <ul class="ms-3">
+                                    <li>
+                                        🗓️ Pendaftaran:
+                                        <strong>
+                                            <?= date('j', strtotime($row['tgl_pendaftaran_mulai'])) ?>
+                                            –
+                                            <?= date('j F Y', strtotime($row['tgl_pendaftaran_selesai'])) ?>
+                                        </strong>
+                                    </li>
+                                    <li>
+                                        📢 Pengumuman:
+                                        <?php if ($row['tgl_pengumuman_mulai'] == $row['tgl_pengumuman_selesai']): ?>
+                                            <strong><?= date('j F Y', strtotime($row['tgl_pengumuman_mulai'])) ?></strong>
+                                        <?php else: ?>
+                                            <strong>
+                                                <?= date('j', strtotime($row['tgl_pengumuman_mulai'])) ?>
+                                                –
+                                                <?= date('j F Y', strtotime($row['tgl_pengumuman_selesai'])) ?>
+                                            </strong>
+                                        <?php endif; ?>
+                                    </li>
+                                    <li>
+                                        📥 Daftar Ulang:
+                                        <strong>
+                                            <?= date('j', strtotime($row['tgl_daftar_ulang_mulai'])) ?>
+                                            –
+                                            <?= date('j F Y', strtotime($row['tgl_daftar_ulang_selesai'])) ?>
+                                        </strong>
+                                    </li>
+                                </ul>
+                            <?php endwhile; ?>
                         </ul>
+
                     </div>
                 </div>
 
             </div>
         </div>
     </section>
+
     <!-- ALUR PENDAFTARAN ONLINE -->
-    <section class="py-5" style="background-color: rgb(150, 24, 45);">
+    <section id="alur" class="py-5" style="background-color: rgb(150, 24, 45);">
         <div class="container fade-in zoom-in">
             <div class="text-center mb-5">
                 <h2 class="fw-bold" style="color: rgb(255, 255, 255);">Alur Pendaftaran Online</h2>
-                <p style="color: rgb(255, 255, 255);">Ikuti langkah-langkah berikut untuk melakukan pendaftaran peserta didik baru
+                <p style="color: rgb(255, 255, 255);">Ikuti langkah-langkah berikut untuk melakukan pendaftaran peserta
+                    didik baru
                     secara online</p>
             </div>
 
@@ -155,8 +190,10 @@
                                 <i class="bi bi-file-earmark-text-fill"></i>
                             </div>
                             <div>
-                                <h5 class="fw-bold mb-1" style="color: rgb(255, 255, 255);">Isi Formulir Pendaftaran</h5>
-                                <p class="mb-0" style="color: rgb(255, 255, 255);">Lengkapi data diri dan informasi calon siswa pada formulir online yang
+                                <h5 class="fw-bold mb-1" style="color: rgb(255, 255, 255);">Isi Formulir Pendaftaran
+                                </h5>
+                                <p class="mb-0" style="color: rgb(255, 255, 255);">Lengkapi data diri dan informasi
+                                    calon siswa pada formulir online yang
                                     tersedia di website.</p>
                             </div>
                         </div>
@@ -167,8 +204,10 @@
                                 <i class="bi bi-upload"></i>
                             </div>
                             <div>
-                                <h5 class="fw-bold mb-1" style="color: rgb(255, 255, 255);">Unggah Berkas Persyaratan</h5>
-                                <p class="mb-0" style="color: rgb(255, 255, 255);">Upload dokumen penting seperti Kartu Keluarga, nilai rapor, dan berkas
+                                <h5 class="fw-bold mb-1" style="color: rgb(255, 255, 255);">Unggah Berkas Persyaratan
+                                </h5>
+                                <p class="mb-0" style="color: rgb(255, 255, 255);">Upload dokumen penting seperti Kartu
+                                    Keluarga, nilai rapor, dan berkas
                                     lainnya.</p>
                             </div>
                         </div>
@@ -179,8 +218,10 @@
                                 <i class="bi bi-hourglass-split"></i>
                             </div>
                             <div>
-                                <h5 class="fw-bold mb-1" style="color: rgb(255, 255, 255);">Tunggu Verifikasi Panitia</h5>
-                                <p class="mb-0" style="color: rgb(255, 255, 255);">Panitia akan memeriksa kelengkapan dan keabsahan data yang dikirimkan.
+                                <h5 class="fw-bold mb-1" style="color: rgb(255, 255, 255);">Tunggu Verifikasi Panitia
+                                </h5>
+                                <p class="mb-0" style="color: rgb(255, 255, 255);">Panitia akan memeriksa kelengkapan
+                                    dan keabsahan data yang dikirimkan.
                                 </p>
                             </div>
                         </div>
@@ -191,21 +232,10 @@
                                 <i class="bi bi-whatsapp"></i>
                             </div>
                             <div>
-                                <h5 class="fw-bold mb-1" style="color: rgb(255, 255, 255);">Pengumuman via WhatsApp</h5>
-                                <p class="mb-0" style="color: rgb(255, 255, 255);">Hasil kelulusan akan dikirim langsung melalui pesan WhatsApp yang
-                                    didaftarkan.</p>
-                            </div>
-                        </div>
-
-                        <!-- Step 5 -->
-                        <div class="timeline-step d-flex">
-                            <div class="step-icon text-white bg-danger me-4">
-                                <i class="bi bi-person-check-fill"></i>
-                            </div>
-                            <div>
-                                <h5 class="fw-bold mb-1" style="color: rgb(255, 255, 255);">Akun Diberikan Jika Lulus</h5>
-                                <p class="mb-0" style="color: rgb(255, 255, 255);">Siswa yang dinyatakan lulus akan menerima username & password akun
-                                    siswa.</p>
+                                <h5 class="fw-bold mb-1" style="color: rgb(255, 255, 255);">Pengumuman</h5>
+                                <p class="mb-0" style="color: rgb(255, 255, 255);">Hasil kelulusan akan dikirim langsung
+                                    melalui pesan WhatsApp yang
+                                    didaftarkan dan di Akun yang terdaftar.</p>
                             </div>
                         </div>
                     </div>
@@ -232,61 +262,36 @@
                         <li>🎓 Prestasi akademik & non-akademik tingkat provinsi</li>
                         <li>⛪ Pembinaan karakter dan iman Katolik</li>
                     </ul>
-                    <a href="profil.php" class="btn btn-primary mt-3">Lihat Profil Lengkap</a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- EKSTRAKURIKULER -->
-    <section class="py-5 text-white" style="background-color: rgb(150, 24, 45);">
+    <section id="galeri" class="py-5 text-white" style="background-color: rgb(150, 24, 45);">
         <div class="container">
-            <h2 class="text-center mb-5">Kegiatan Ekstrakurikuler</h2>
+            <h2 class="text-center mb-5">Galeri</h2>
             <div class="row text-center g-4 fade-in">
+                <?php
+                include 'koneksi.php';
+                $galeri = $conn->query("SELECT * FROM galeri ORDER BY id DESC");
 
-                <!-- Paduan Suara -->
-                <div class="col-md-3">
-                    <div class="card bg-transparent border-0 text-white h-100">
-                        <img src="assets/img/slide2.jpg" class="card-img-top rounded shadow" alt="Paduan Suara">
-                        <div class="card-body">
-                            <h5 class="card-title mt-2">Paduan Suara</h5>
+                while ($row = $galeri->fetch_assoc()):
+                    ?>
+                    <div class="col-md-3 mb-4">
+                        <div class="card bg-transparent border-0 text-white h-100">
+                            <img src="assets/galeri/<?= htmlspecialchars($row['foto']) ?>"
+                                class="card-img-top rounded shadow" alt="<?= htmlspecialchars($row['nama']) ?>">
+                            <div class="card-body">
+                                <h5 class="card-title mt-2"><?= htmlspecialchars($row['nama']) ?></h5>
+                            </div>
                         </div>
                     </div>
-                </div>
-
-                <!-- Seni & Lukis -->
-                <div class="col-md-3">
-                    <div class="card bg-transparent border-0 text-white h-100">
-                        <img src="assets/img/slide2.jpg" class="card-img-top rounded shadow" alt="Seni dan Lukis">
-                        <div class="card-body">
-                            <h5 class="card-title mt-2">Seni & Lukis</h5>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Basket -->
-                <div class="col-md-3">
-                    <div class="card bg-transparent border-0 text-white h-100">
-                        <img src="assets/img/slide2.jpg" class="card-img-top rounded shadow" alt="Basket">
-                        <div class="card-body">
-                            <h5 class="card-title mt-2">Basket</h5>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- English Club -->
-                <div class="col-md-3">
-                    <div class="card bg-transparent border-0 text-white h-100">
-                        <img src="assets/img/slide2.jpg" class="card-img-top rounded shadow" alt="English Club">
-                        <div class="card-body">
-                            <h5 class="card-title mt-2">English Club</h5>
-                        </div>
-                    </div>
-                </div>
-
+                <?php endwhile; ?>
             </div>
         </div>
     </section>
+
     <!-- PROGRAM UNGGULAN -->
     <section class="py-5" style="background-color: rgb(150, 24, 45);">
         <div class="container fade-in zoom-in">
